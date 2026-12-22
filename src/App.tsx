@@ -18,17 +18,17 @@ const defaults:Content = {
 }
 
 function Admin({onClose}:{onClose:()=>void}) {
+  const [data,setData]=useState<Content>(defaults)
   const [token,setToken]=useState('')
-  const [json,setJson]=useState('')
   const [status,setStatus]=useState('')
   const [busy,setBusy]=useState(false)
-  useEffect(()=>{fetch(import.meta.env.BASE_URL+'portfolio-content.json').then(r=>r.ok?r.json():defaults).then(v=>setJson(JSON.stringify(v,null,2))).catch(()=>setJson(JSON.stringify(defaults,null,2)))},[])
+  useEffect(()=>{fetch(import.meta.env.BASE_URL+'portfolio-content.json').then(r=>r.ok?r.json():defaults).then(v=>setData({...defaults,...v})).catch(()=>setData(defaults))},[])
+  const field=(key:keyof Content,value:unknown)=>setData(d=>({...d,[key]:value}))
+  const project=(i:number,key:keyof Project,value:unknown)=>setData(d=>({...d,projects:d.projects.map((p,n)=>n===i?{...p,[key]:value}:p)}))
   async function save(){
     setStatus('')
-    let parsed:Content
-    try { parsed=JSON.parse(json); if(!parsed.name || !Array.isArray(parsed.projects) || !Array.isArray(parsed.skills)) throw new Error('Please include name, projects and skills.'); }
-    catch(e){setStatus(e instanceof Error?e.message:'Invalid JSON');return}
     if(!token.trim()){setStatus('Paste a GitHub fine-grained token to save.');return}
+    if(!data.name.trim()||!data.projects.length){setStatus('Please add your name and at least one project.');return}
     setBusy(true)
     try {
       const api='https://api.github.com/repos/coldexaayush-ice/aayush-portfolio/contents/public/portfolio-content.json'
@@ -36,16 +36,21 @@ function Admin({onClose}:{onClose:()=>void}) {
       const current=await fetch(api,{headers})
       if(!current.ok) throw new Error('GitHub could not read the content file. Check the token permissions.')
       const file=await current.json()
-      const bytes=new TextEncoder().encode(JSON.stringify(parsed,null,2)+'\n')
+      const bytes=new TextEncoder().encode(JSON.stringify(data,null,2)+'\\n')
       let binary=''; bytes.forEach(b=>binary+=String.fromCharCode(b))
       const saved=await fetch(api,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({message:'Update portfolio content from admin editor',content:btoa(binary),sha:file.sha})})
       if(!saved.ok){const detail=await saved.json();throw new Error(detail.message||'GitHub save failed.')}
       setStatus('Saved to GitHub! Your live site will update after its next deployment.')
-      setJson(JSON.stringify(parsed,null,2))
     } catch(e){setStatus(e instanceof Error?e.message:'Could not save changes.')}
     finally{setBusy(false)}
   }
-  return <main className="admin-page"><div className="admin-top"><a className="wordmark" href="#home">AC<span>.</span></a><button onClick={onClose} className="admin-back">← BACK TO PORTFOLIO</button></div><div className="admin-wrap"><span className="project-type">PRIVATE EDITOR / GITHUB SAVE</span><h1>Portfolio <em>studio.</em></h1><p className="admin-explain">Edit the content below as JSON. Your changes are committed to your GitHub repository; the public website never receives your token.</p><label className="admin-label">PORTFOLIO CONTENT (JSON)</label><textarea className="admin-json" spellCheck={false} value={json} onChange={e=>setJson(e.target.value)} /><label className="admin-label">GITHUB FINE-GRAINED TOKEN</label><input className="admin-token" type="password" autoComplete="off" value={token} onChange={e=>setToken(e.target.value)} placeholder="Paste token — kept only in this page's memory"/><p className="admin-help">Create a fine-grained token for <b>coldexaayush-ice/aayush-portfolio</b> with Contents: Read and write. Do not share it or add it to your code. You can revoke it from GitHub settings after use.</p><button className="admin-save" onClick={save} disabled={busy}>{busy?'SAVING…':'SAVE CHANGES TO GITHUB'} <ArrowUpRight size={16}/></button>{status&&<p className="admin-status" role="status">{status}</p>}<p className="admin-help">Tip: keep the JSON structure intact. Project entries need n, title, type, desc, tags and url. Skills is a list of strings.</p></div></main>
+  const input=(label:string,key:keyof Content,multiline=false)=><label className="editor-field"><span>{label}</span>{multiline?<textarea value={String(data[key]??'')} onChange={e=>field(key,e.target.value)}/>:<input value={String(data[key]??'')} onChange={e=>field(key,e.target.value)}/>}</label>
+  return <main className="admin-page"><div className="admin-top"><a className="wordmark" href="#home">AC<span>.</span></a><button onClick={onClose} className="admin-back">← BACK TO PORTFOLIO</button></div><div className="admin-wrap"><span className="project-type">PRIVATE EDITOR / GITHUB SAVE</span><h1>Portfolio <em>studio.</em></h1><p className="admin-explain">Update the fields below, then save. Your changes are committed to your GitHub repository. Your token is only used when saving and is not stored.</p>
+  <h2 className="admin-section-title">Your introduction</h2><div className="editor-grid">{input('NAME','name')}{input('ROLE / TITLE','role')}{input('HERO INTRO','intro',true)}{input('ABOUT — LEAD SENTENCE','aboutLead',true)}{input('ABOUT — DETAILS','about',true)}</div>
+  <h2 className="admin-section-title">Contact & social links</h2><div className="editor-grid">{input('PUBLIC EMAIL','email')}{input('GITHUB URL','github')}{input('LINKEDIN URL','linkedin')}</div>
+  <h2 className="admin-section-title">Skills</h2><label className="editor-field"><span>SKILLS — SEPARATE EACH WITH A COMMA</span><textarea value={data.skills.join(', ')} onChange={e=>field('skills',e.target.value.split(',').map(x=>x.trim()).filter(Boolean))}/></label>
+  <h2 className="admin-section-title">Projects</h2>{data.projects.map((p,i)=><section className="editor-project" key={p.n}><div className="editor-project-head"><span>PROJECT {String(i+1).padStart(2,'0')}</span><button onClick={()=>field('projects',data.projects.filter((_,n)=>n!==i))} type="button">REMOVE</button></div><div className="editor-grid">{(['title','type','desc','url'] as const).map(k=><label className="editor-field" key={k}><span>{({title:'PROJECT NAME',type:'CATEGORY',desc:'DESCRIPTION',url:'PROJECT URL'} as const)[k]}</span>{k==='desc'?<textarea value={p[k]} onChange={e=>project(i,k,e.target.value)}/>:<input value={p[k]} onChange={e=>project(i,k,e.target.value)}/>}</label>)}<label className="editor-field"><span>TECH TAGS — COMMA SEPARATED</span><input value={p.tags.join(', ')} onChange={e=>project(i,'tags',e.target.value.split(',').map(x=>x.trim()).filter(Boolean))}/></label></div></section>)}<button className="admin-add" type="button" onClick={()=>field('projects',[...data.projects,{n:String(data.projects.length+1).padStart(2,'0'),title:'New project',type:'PROJECT CATEGORY',desc:'Describe what you built.',tags:[],url:'https://github.com/'}])}>+ ADD PROJECT</button>
+  <label className="admin-label">GITHUB FINE-GRAINED TOKEN</label><input className="admin-token" type="password" autoComplete="off" value={token} onChange={e=>setToken(e.target.value)} placeholder="Paste token only when you're ready to save"/><p className="admin-help">Create a fine-grained token for <b>coldexaayush-ice/aayush-portfolio</b> with Contents: Read and write. Do not share it or add it to your code. It is not saved in browser storage. You can revoke it from GitHub settings after use.</p><button className="admin-save" onClick={save} disabled={busy}>{busy?'SAVING…':'SAVE CHANGES TO GITHUB'} <ArrowUpRight size={16}/></button>{status&&<p className="admin-status" role="status">{status}</p>}<p className="admin-help">A successful save commits your updates to GitHub. The hosted website changes after its next deployment.</p></div></main>
 }
 
 export default function App(){
