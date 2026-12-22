@@ -36,7 +36,7 @@ function Admin({onClose}:{onClose:()=>void}) {
       const current=await fetch(api,{headers})
       if(!current.ok) throw new Error('GitHub could not read the content file. Check the token permissions.')
       const file=await current.json()
-      const bytes=new TextEncoder().encode(JSON.stringify(data,null,2)+'\\n')
+      const bytes=new TextEncoder().encode(JSON.stringify(data,null,2))
       let binary=''; bytes.forEach(b=>binary+=String.fromCharCode(b))
       const saved=await fetch(api,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({message:'Update portfolio content from admin editor',content:btoa(binary),sha:file.sha})})
       if(!saved.ok){const detail=await saved.json();throw new Error(detail.message||'GitHub save failed.')}
