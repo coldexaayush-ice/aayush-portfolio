@@ -1,0 +1,55 @@
+{
+  "name": "Aayush Chaudhary",
+  "role": "AI / ML STUDENT",
+  "intro": "Exploring the space between data, intelligence, and ideas. Learning deeply. Building thoughtfully.",
+  "aboutLead": "I'm Aayush, an AI/ML student interested in how intelligent systems can help solve meaningful problems.",
+  "about": "This is where I'll share what I'm learning, the projects I'm experimenting with, and the ideas I'm exploring. I'm currently growing my skills in programming, machine learning, and data-driven problem solving.",
+  "email": "your.email@example.com",
+  "github": "https://github.com/coldexaayush-ice",
+  "linkedin": "https://www.linkedin.com/",
+  "skills": [
+    "Python",
+    "Machine Learning",
+    "Data Analysis",
+    "NumPy",
+    "Pandas",
+    "Scikit-learn",
+    "Deep Learning",
+    "Git"
+  ],
+  "projects": [
+    {
+      "n": "01",
+      "title": "Project One",
+      "type": "MACHINE LEARNING",
+      "desc": "Add a short explanation of a machine learning project you have built, the problem it solves, and what you learned.",
+      "tags": [
+        "Python",
+        "scikit-learn"
+      ],
+      "url": "https://github.com/"
+    },
+    {
+      "n": "02",
+      "title": "Project Two",
+      "type": "AI / DEEP LEARNING",
+      "desc": "Replace this with a project description. Highlight the model, dataset, or interesting technical decision behind it.",
+      "tags": [
+        "Python",
+        "PyTorch"
+      ],
+      "url": "https://github.com/"
+    },
+    {
+      "n": "03",
+      "title": "Project Three",
+      "type": "SOFTWARE / EXPERIMENT",
+      "desc": "Showcase another project, experiment, or useful tool. A clear outcome is more compelling than a long feature list.",
+      "tags": [
+        "TypeScript",
+        "React"
+      ],
+      "url": "https://github.com/"
+    }
+  ]
+}
