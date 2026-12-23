@@ -2,8 +2,8 @@
   "name": "Aayush Chaudhary",
   "role": "AI / ML STUDENT",
   "intro": "An aspiring AI and Machine Learning professional interested in emerging technologies, intelligent problem-solving, and turning ideas into practical solutions.",
-  "aboutLead": "I'm Aayush Chaudhary, an aspiring AI and Machine Learning professional with a strong interest in artificial intelligence, emerging technologies, and intelligent problem-solving. I enjoy exploring how technology can transform ideas into practical solutions and building projects that combine creativity, innovation, and technical thinking.",
-  "about": "I am continuously developing my skills, learning new technologies, and strengthening my understanding of AI and software development. My goal is to create meaningful, impactful solutions while growing into a skilled professional in the field of Artificial Intelligence and Machine Learning.",
+  "aboutLead": "My journey into technology began with a simple question: how do computers learn, and how can we teach them to solve meaningful problems?",
+  "about": "That curiosity led me to explore programming, understand how software works, and discover the possibilities of Artificial Intelligence and Machine Learning. Each new concept gives me another reason to experiment, ask better questions, and keep learning. I am building my foundation step by step, with a focus on Python, data, and machine learning. This is the beginning of my journey — and I look forward to turning what I learn into practical projects that make a difference.",
   "email": "your.email@example.com",
   "github": "https://github.com/coldexaayush-ice",
   "linkedin": "https://www.linkedin.com/",
@@ -23,10 +23,7 @@
       "title": "Project One",
       "type": "MACHINE LEARNING",
       "desc": "Add a short explanation of a machine learning project you have built, the problem it solves, and what you learned.",
-      "tags": [
-        "Python",
-        "scikit-learn"
-      ],
+      "tags": ["Python", "scikit-learn"],
       "url": "https://github.com/"
     },
     {
@@ -34,10 +31,7 @@
       "title": "Project Two",
       "type": "AI / DEEP LEARNING",
       "desc": "Replace this with a project description. Highlight the model, dataset, or interesting technical decision behind it.",
-      "tags": [
-        "Python",
-        "PyTorch"
-      ],
+      "tags": ["Python", "PyTorch"],
       "url": "https://github.com/"
     },
     {
@@ -45,10 +39,7 @@
       "title": "Project Three",
       "type": "SOFTWARE / EXPERIMENT",
       "desc": "Showcase another project, experiment, or useful tool. A clear outcome is more compelling than a long feature list.",
-      "tags": [
-        "TypeScript",
-        "React"
-      ],
+      "tags": ["TypeScript", "React"],
       "url": "https://github.com/"
     }
   ]
