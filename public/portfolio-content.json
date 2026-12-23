@@ -20,27 +20,39 @@
   "projects": [
     {
       "n": "01",
-      "title": "Project One",
-      "type": "MACHINE LEARNING",
-      "desc": "Add a short explanation of a machine learning project you have built, the problem it solves, and what you learned.",
-      "tags": ["Python", "scikit-learn"],
-      "url": "https://github.com/"
+      "title": "AI Chatbot",
+      "type": "PYTHON · IN PROGRESS",
+      "desc": "A planned conversational assistant exploring natural language processing and API integration to understand user questions and generate helpful responses.",
+      "tags": [
+        "Python",
+        "NLP",
+        "APIs"
+      ],
+      "url": "https://github.com/coldexaayush-ice"
     },
     {
       "n": "02",
-      "title": "Project Two",
-      "type": "AI / DEEP LEARNING",
-      "desc": "Replace this with a project description. Highlight the model, dataset, or interesting technical decision behind it.",
-      "tags": ["Python", "PyTorch"],
-      "url": "https://github.com/"
+      "title": "Smart Quiz Application",
+      "type": "PYTHON · IN PROGRESS",
+      "desc": "A planned desktop quiz app with interactive questions, score tracking, and local data storage, built to practise Python application development.",
+      "tags": [
+        "Python",
+        "Tkinter",
+        "SQLite"
+      ],
+      "url": "https://github.com/coldexaayush-ice"
     },
     {
       "n": "03",
-      "title": "Project Three",
-      "type": "SOFTWARE / EXPERIMENT",
-      "desc": "Showcase another project, experiment, or useful tool. A clear outcome is more compelling than a long feature list.",
-      "tags": ["TypeScript", "React"],
-      "url": "https://github.com/"
+      "title": "Hospital Management System",
+      "type": "JAVA · IN PROGRESS",
+      "desc": "A planned management system for organizing patient records and appointments, with a Java desktop interface and database-backed storage.",
+      "tags": [
+        "Java",
+        "JavaFX",
+        "MySQL"
+      ],
+      "url": "https://github.com/coldexaayush-ice"
     }
   ]
 }
