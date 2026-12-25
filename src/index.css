@@ -40,3 +40,25 @@
 @media(prefers-reduced-motion:reduce){
   .opening-center .play-button{animation:none}
 }
+
+
+/* Stronger, clearly visible glow on the opening PLAY PORTFOLIO CTA */
+.opening-center .play-button{
+  border:1px solid #fff !important;
+  box-shadow:0 0 0 1px #e5132b,0 0 14px 5px #e5132b,0 0 34px 12px #e5132b99,0 0 64px 18px #e5132b66 !important;
+  filter:drop-shadow(0 0 12px #e5132b);
+  animation:portfolioButtonPulse 1.8s ease-in-out infinite !important;
+}
+.opening-center .play-button:hover{
+  background:#e5132b !important;
+  color:#fff !important;
+  box-shadow:0 0 0 2px #fff,0 0 18px 7px #ff263f,0 0 46px 18px #e5132bcc,0 0 80px 26px #e5132b99 !important;
+  filter:drop-shadow(0 0 18px #ff263f);
+}
+@keyframes portfolioButtonPulse{
+  0%,100%{box-shadow:0 0 0 1px #e5132b,0 0 10px 3px #e5132b,0 0 26px 9px #e5132b88,0 0 48px 14px #e5132b55}
+  50%{box-shadow:0 0 0 2px #ff6677,0 0 19px 8px #ff263f,0 0 45px 17px #e5132bcc,0 0 76px 24px #e5132b88}
+}
+@media(prefers-reduced-motion:reduce){
+  .opening-center .play-button{animation:none !important}
+}
