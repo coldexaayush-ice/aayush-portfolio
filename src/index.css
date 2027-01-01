@@ -105,3 +105,30 @@
 .footer-bottom>span,.footer-bottom small,.contact-overline,.contact-email small,.contact-links small{
  font-size:12px;color:#b7b3bd
 }
+
+/* Signal Lab — a lightweight CSS 3D-inspired learning visual */
+.signal-lab{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 50%,#32151d 0%,#111016 36%,#08080b 74%)}
+.lab-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding-top:34px}
+.lab-copy{max-width:540px}
+.lab-status{display:inline-flex;align-items:center;gap:9px;font:10px var(--mono);letter-spacing:1.3px;color:#c6c1c8}
+.lab-status i{width:7px;height:7px;border-radius:50%;background:#e5132b;box-shadow:0 0 12px #e5132b;animation:labPulse 2s ease-in-out infinite}
+.lab-copy h2{font:clamp(48px,6.5vw,82px)/.94 var(--display);letter-spacing:-1px;margin:25px 0}
+.lab-copy h2 i{font-family:'Instrument Serif',serif;font-weight:400;color:#e7b5b9}
+.lab-copy .large-copy{max-width:460px}
+.lab-copy .body-copy{max-width:470px}
+.lab-caption{display:block;margin-top:28px;font:10px var(--mono);letter-spacing:1.1px;color:#aaa5ae}
+.lab-stage{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,520px);aspect-ratio:1;margin-inline:auto;overflow:hidden;background:radial-gradient(circle at 50% 48%,#ffffff0b,transparent 52%)}
+.lab-grid{position:absolute;inset:5%;opacity:.28;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle,#000 25%,transparent 73%)}
+.lab-core{position:relative;z-index:2;width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff 0%,#cbd0d6 7%,#737a85 19%,#292d36 42%,#0d0e13 68%,#e7e9ed 76%,#292b32 83%,#08090d 100%);box-shadow:inset -13px -16px 28px #000c,inset 8px 8px 20px #fff8,0 0 45px #d8dce31f,0 0 90px #e5132b1b;animation:labFloat 6s ease-in-out infinite}
+.lab-core:before{content:'';position:absolute;inset:9%;border:1px solid #ffffff50;border-radius:50%;box-shadow:inset 0 0 18px #ffffff30}
+.lab-core span{font:clamp(18px,2.5vw,28px) var(--display);color:#15171c;text-shadow:0 1px 1px #fff9}
+.lab-orbit{position:absolute;z-index:1;width:70%;height:28%;border:1px solid #ffffff60;border-radius:50%;box-shadow:0 0 18px #ffffff12,inset 0 0 15px #ffffff0d}
+.lab-orbit-one{transform:rotate(-31deg);animation:labSpin 18s linear infinite}
+.lab-orbit-two{width:82%;height:39%;transform:rotate(54deg);border-color:#e7b5b966;animation:labSpinReverse 24s linear infinite}
+.lab-orbit-three{width:58%;height:86%;transform:rotate(63deg);border-style:dashed;border-color:#ffffff35;animation:labSpin 32s linear infinite}
+.lab-node{position:absolute;z-index:3;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#c5cbd3 42%,#737b87 75%);box-shadow:0 0 12px #ffffff99,0 0 26px #e5132b55}
+.node-one{top:20%;left:48%}.node-two{top:48%;right:12%}.node-three{bottom:20%;left:27%}.node-four{top:30%;right:25%;width:7px;height:7px}.node-five{bottom:32%;right:28%;width:6px;height:6px}
+.lab-coordinate{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);white-space:nowrap;font:9px var(--mono);letter-spacing:1px;color:#a9a5ad}
+@keyframes labSpin{to{transform:rotate(329deg)}}@keyframes labSpinReverse{to{transform:rotate(-306deg)}}@keyframes labFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes labPulse{0%,100%{opacity:.65}50%{opacity:1}}
+@media(max-width:760px){.lab-layout{grid-template-columns:1fr;gap:12px;padding-top:30px}.lab-copy h2{font-size:clamp(48px,13vw,68px)}.lab-stage{width:min(100%,390px);margin-top:0}.lab-coordinate{font-size:8px}.lab-node{width:9px;height:9px}}
+@media(prefers-reduced-motion:reduce){.lab-status i,.lab-core,.lab-orbit{animation:none!important}}
